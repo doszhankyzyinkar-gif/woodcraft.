@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WOODCRAFT: Create. Learn. Build.</title>
+<meta name="claude:search" content="Homepage of WOODCRAFT, an online furniture-making academy with Q&A, project gallery, community and a playable first-person 3D workshop game. Visitors read about woodworking, see the manufacturing process, and find the 3D workshop simulator. Dark walnut and ivory design with a technical drawing hero. Similar to a woodworking school or maker community site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">WOODCRAFT</a>
+<button class="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+<nav id="nav" aria-label="Main"><a href="#top" data-v="home">Home</a><a href="#qa" data-v="qa">Questions &amp; Answers</a><a href="#gallery" data-v="gallery">Project Gallery</a><a href="#game" data-v="game">3D Workshop</a><a href="#community" data-v="community">Community</a><a href="#about" data-v="about">About</a><a href="#contact" data-v="contact">Contact</a></nav>
+<a class="acct" href="#account" aria-label="Personal account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg></a>
+</div></header>
+
+<main id="top"><div data-view="home">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Create. Learn. Build.</h1>
+<p>Learn professional furniture manufacturing through interactive education and realistic 3D practice.</p>
+<div class="acts"><a class="btn main" href="#game">Enter 3D Workshop</a></div>
+</div>
+<svg class="draw" viewBox="0 0 460 340" role="img" aria-label="Technical drawing of a wooden table with dimensions">
+<defs><pattern id="grain" width="14" height="6" patternUnits="userSpaceOnUse"><rect width="14" height="6" fill="#A77A4E"/><path d="M0 2q4-2 7 0t7 0M0 5q4-2 7 0t7 0" stroke="#8a6238" fill="none"/></pattern></defs>
+<rect class="top" x="60" y="110" width="340" height="22"/>
+<rect class="top" x="84" y="132" width="26" height="150"/><rect class="top" x="350" y="132" width="26" height="150"/>
+<path class="ln d" d="M110 150h240M110 170h240"/>
+<path class="dm" d="M60 82v18M400 82v18M60 92h340M430 110v172M420 110h20M420 282h20M130 300v-18M130 308h220M350 300v-18"/>
+<text x="206" y="84">1600 mm</text><text x="440" y="200" transform="rotate(90 440 200)">740 mm</text><text x="206" y="326">1250 mm span</text>
+<path class="ln" d="M40 282h380"/>
+</svg>
+</div></div>
+
+<section id="about"><div class="wrap about">
+<div><h2>A furniture academy that fits in a browser</h2>
+<p>WOODCRAFT teaches how furniture is made, from choosing the board to checking the final joint. Practice each step in a first-person 3D workshop, then publish what you built to your own portfolio.</p>
+<p>It is a learning platform, not a shop. Nothing here is for sale.</p></div>
+<div class="facts"><div><b>Practice</b><span>A 3D workshop where you cut, sand and assemble every part yourself.</span></div>
+<div><b>Share</b><span>Publish finished furniture, ask the community, and follow other makers.</span></div></div>
+</div></section>
+
+<section style="background:var(--panel)"><div class="wrap">
+<h2>From drawing to finished piece</h2>
+<p>Every project follows the same eight steps. The workshop tasks are built in this order.</p>
+<ol class="steps" id="st"></ol>
+</div></section>
+
+<section><div class="wrap">
+<h2>Latest community projects</h2>
+<div id="hp"></div>
+</div></section>
+
+<section id="ws-intro" class="ws"><div class="wrap grid">
+<h2>Step into the 3D workshop</h2>
+<p>Walk through one open workshop, pick up boards, work at the saw and sander, and assemble furniture piece by piece. Best on a desktop browser with a keyboard and mouse.</p>
+<div><a class="btn main" href="#game">Enter 3D Workshop</a></div></div>
+<svg viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><g stroke="#B78A5A" stroke-width="1" fill="none"><path d="M400 0V200M300 0L120 200M200 0L-60 200M100 0L-250 200M500 0L680 200M600 0L860 200M700 0L1050 200"/><path d="M0 30H800M0 70H800M0 120H800M0 190H800"/></g></svg>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><div class="logo" style="margin-bottom:10px">WOODCRAFT</div><p>Learn furniture making online, practice in 3D, share your work.</p></div>
+<div><h3>Explore</h3><a href="#qa">Questions</a><a href="#gallery">Gallery</a><a href="#community">Community</a><a href="#game">3D Workshop</a><a href="#about">About</a><a href="#help">Help center</a></div>
+<div><h3>Contact</h3><a href="#contact">Contact form</a><a href="#account">Personal account</a><a href="#login">Log in</a><a href="#register">Register</a><div id="fc"></div></div>
+<div><h3>Legal</h3><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a></div>
+</div>
+<div class="copy">&copy; 2026 WOODCRAFT. All rights reserved.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/workshop.js"></script>
+<script src="js/app.js"></script>
+<script src="js/quiz.js"></script><script src="js/gallery.js"></script><script src="js/about.js"></script><script src="js/contact.js"></script><script src="js/register.js"></script>
+<script src="js/kz.js"></script>
+</body>
+</html>
