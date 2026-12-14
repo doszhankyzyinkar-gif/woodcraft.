@@ -161,13 +161,37 @@ addEventListener("keydown",e=>{if(RS.v!=="game"||GL.menu||!GL.r)return;if(/^(INP
 if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(c))e.preventDefault();GL.keys[c]=1;
 if((c==="KeyE"||c==="KeyF")&&!e.repeat){GL.e=true;tap()}if(c==="KeyG")drop();if(/^Digit[1-5]$/.test(c))selSlot(+c[5]-1);if(c==="Escape")gMenu(false)});
 addEventListener("keyup",e=>{GL.keys[e.code]=0;if(e.code==="KeyE"||e.code==="KeyF")GL.e=false});
-box.addEventListener("wheel",e=>{if(GL.menu||RS.v!=="game")return;e.preventDefault();selSlot((GL.sel+(e.deltaY>0?1:4))%5)},{passive:false});document.addEventListener("pointerlockchange",()=>{if(!document.pointerLockElement&&GL.run&&!GL.menu&&RS.v==="game")gMenu(false)});GL.q=LS.g("wsq","Medium");GL.sens=LS.g("wss",1);GL.sun=sun;applyQ();hot();$("gmenu").onclick=()=>gMenu(false);$("greset").onclick=()=>gStart(GL.lv);
+box.addEventListener("wheel",e=>{if(GL.menu||RS.v!=="game")return;e.preventDefault();selSlot((GL.sel+(e.deltaY>0?1:4))%5)},{passive:false});document.addEventListener("pointerlockchange",()=>{if(!document.pointerLockElement&&GL.run&&!GL.menu&&RS.v==="game")gMenu(false)});GL.q=LS.g("wsq","Medium");GL.sens=LS.g("wss",1);GL.sun=sun;applyQ();hot();$("gmenu").onclick=()=>gMenu(false);$("greset").onclick=()=>gStart(GL.lv);touchUI(box,r);
 return true}
+
+/* Телефон / планшет: экрандағы басқару (сол жақ джойстик, оң жақты сүйреп қарау, E / G батырмалары, жылдам слоттар) */
+function touchUI(box,r){
+const T=matchMedia("(pointer:coarse)").matches||(navigator.maxTouchPoints>0&&!matchMedia("(pointer:fine)").matches)||/[?&]touch=1/.test(location.search);
+if(!T)return;GL.touch=true;GL.jx=GL.jy=0;box.classList.add("touch");
+const ui=document.createElement("div");ui.className="tui";
+ui.innerHTML='<div class="tj"><i class="tjb"></i><i class="tjk"></i><span>жүру</span></div><div class="tbtn"><button type="button" class="tg">G<small>қою</small></button><button type="button" class="te">E<small>әрекет</small></button></div>';
+box.appendChild(ui);
+const tj=ui.querySelector(".tj"),bs=ui.querySelector(".tjb"),kn=ui.querySelector(".tjk"),R=46,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+let jid=null,ox=0,oy=0;
+const jend=e=>{if(e.pointerId!==jid)return;jid=null;GL.jx=GL.jy=0;tj.classList.remove("on")};
+tj.addEventListener("pointerdown",e=>{if(jid!=null)return;e.preventDefault();jid=e.pointerId;try{tj.setPointerCapture(jid)}catch(x){}const b=tj.getBoundingClientRect();ox=e.clientX;oy=e.clientY;bs.style.left=kn.style.left=(ox-b.left)+"px";bs.style.top=kn.style.top=(oy-b.top)+"px";kn.style.transform="translate(-50%,-50%)";tj.classList.add("on")});
+tj.addEventListener("pointermove",e=>{if(e.pointerId!==jid)return;let dx=e.clientX-ox,dy=e.clientY-oy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}kn.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;const a=v=>Math.abs(v)<.14?0:v;GL.jx=a(dx/R);GL.jy=a(dy/R)});
+tj.addEventListener("pointerup",jend);tj.addEventListener("pointercancel",jend);
+const cv=r.domElement;cv.style.touchAction="none";let lid=null,lx=0,ly=0;
+cv.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||lid!=null||GL.menu)return;lid=e.pointerId;lx=e.clientX;ly=e.clientY;try{cv.setPointerCapture(lid)}catch(x){}});
+cv.addEventListener("pointermove",e=>{if(e.pointerId!==lid||GL.menu)return;GL.yaw-=(e.clientX-lx)*.006*GL.sens;GL.pitch=cl(GL.pitch-(e.clientY-ly)*.006*GL.sens,-1,1);lx=e.clientX;ly=e.clientY});
+const lend=e=>{if(e.pointerId===lid)lid=null};cv.addEventListener("pointerup",lend);cv.addEventListener("pointercancel",lend);
+const te=ui.querySelector(".te"),tg=ui.querySelector(".tg");
+te.addEventListener("pointerdown",e=>{e.preventDefault();try{te.setPointerCapture(e.pointerId)}catch(x){}if(GL.menu||!GL.run)return;GL.e=true;te.classList.add("on");tap()});
+const eend=()=>{GL.e=false;te.classList.remove("on")};te.addEventListener("pointerup",eend);te.addEventListener("pointercancel",eend);
+tg.addEventListener("pointerdown",e=>{e.preventDefault();drop()});
+const gh=$("ghot");gh.addEventListener("click",e=>{const s=e.target.closest(".sl");if(!s||GL.menu)return;const i=[...gh.children].indexOf(s);if(i>=0)selSlot(i)});
+}
 function orient(p,held){const m=p.mesh,d=p.d,mx=d.indexOf(Math.max(...d));m.scale.set(1,1,1);m.scale.setComponent(mx,p.st===0?1.35:1);m.rotation.set(0,0,0);if(mx===1)m.rotation.z=Math.PI/2;else if(mx===2)m.rotation.y=Math.PI/2;p.ext=mx===1?d[0]:d[1];
 if(held){m.position.set(.3,-.28,-.8);m.scale.multiplyScalar(.7)}}
 function setCol(p){p.mesh.material.color.setHex(p.fin?0x7b4a27:COL[p.st]);p.mesh.material.roughness=p.fin?.35:.85}
 function gStart(i){
-if(!GL.r)return;GL.lv=i;const L=LV[i];
+if(!GL.r)return;if(GL.touch)goFull();GL.lv=i;const L=LV[i];
 GL.parts.forEach(p=>{p.mesh.parent&&p.mesh.parent.remove(p.mesh)});GL.tools.forEach(o=>{o.mesh.parent&&o.mesh.parent.remove(o.mesh);o.mesh.position.copy(o.home);o.mesh.rotation.set(0,0,0);GL.sc.add(o.mesh)});
 GL.fur.children.slice().forEach(c=>GL.fur.remove(c));
 GL.parts=L.p.map((d,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(d.d[0],d.d[1],d.d[2]),GL.mat(COL[0]));m.castShadow=m.receiveShadow=true;
@@ -175,7 +199,7 @@ const p={d:d.d,def:d,mesh:m,st:0,fin:false,held:false,gh:null};orient(p);m.posit
 const gh=new THREE.Mesh(new THREE.BoxGeometry(d.d[0],d.d[1],d.d[2]),new THREE.MeshBasicMaterial({color:0xB78A5A,transparent:true,opacity:.2,depthWrite:false}));gh.position.set(...d.s);GL.fur.add(gh);p.gh=gh;return p});
 GL.inv.fill(null);GL.sel=0;hot();GL.fast=false;GL.fin=false;GL.done=false;GL.t=0;GL.msg="";GL.prog=0;GL.e=false;GL.menu=false;GL.run=true;
 GL.px=0;GL.pz=3;GL.yaw=0;GL.pitch=0;GL.lamp.material.color.setHex(0xb0452f);
-$("gov").hidden=true;msg((i+1)+"-деңгей: "+L.n+". Айналаға қарау үшін экранды басыңыз.");hud()}
+$("gov").hidden=true;msg((i+1)+"-деңгей: "+L.n+(GL.touch?". Сол жақ джойстикпен жүріңіз, оң жақты сүйреп айналаға қараңыз.":". Айналаға қарау үшін экранды басыңыз."));hud()}
 function msg(t){GL.msg=t;GL.mt=3.2}
 function pose(h){if(h.k==="part")orient(h.p,true);else{h.o.mesh.position.set(.3,-.25,-.7);h.o.mesh.rotation.set(.3,.4,0)}}
 const hm=h=>h.k==="part"?h.p.mesh:h.o.mesh;
@@ -216,7 +240,7 @@ ov.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;goFul
 function hit(x,z){if(x<-7.65||x>7.65||z<-5.65||z>5.65)return true;return BOX.some(b=>x>b[0]-.3&&x<b[1]+.3&&z>b[2]-.3&&z<b[3]+.3)}
 function gStep(dt){const k=GL.keys;
 if(!GL.menu){if(k.ArrowLeft)GL.yaw+=1.8*dt;if(k.ArrowRight)GL.yaw-=1.8*dt;
-const sp=(k.ShiftLeft||k.ShiftRight?5:3.2)*dt;let mx=(k.KeyD?1:0)-(k.KeyA?1:0),mz=(k.KeyS||k.ArrowDown?1:0)-(k.KeyW||k.ArrowUp?1:0);const s=Math.sin(GL.yaw),c=Math.cos(GL.yaw),dx=(mx*c+mz*s)*sp,dz=(-mx*s+mz*c)*sp;
+const sp=(k.ShiftLeft||k.ShiftRight?5:3.2)*dt;let mx=(k.KeyD?1:0)-(k.KeyA?1:0),mz=(k.KeyS||k.ArrowDown?1:0)-(k.KeyW||k.ArrowUp?1:0);mx=Math.max(-1,Math.min(1,mx+(GL.jx||0)));mz=Math.max(-1,Math.min(1,mz+(GL.jy||0)));const s=Math.sin(GL.yaw),c=Math.cos(GL.yaw),dx=(mx*c+mz*s)*sp,dz=(-mx*s+mz*c)*sp;
 if(!hit(GL.px+dx,GL.pz))GL.px+=dx;if(!hit(GL.px,GL.pz+dz))GL.pz+=dz;
 if(GL.run)GL.t+=dt}
 GL.cam.position.set(GL.px,1.6,GL.pz);GL.cam.rotation.set(GL.pitch,GL.yaw,0);GL.cam.updateMatrixWorld(true);
@@ -227,7 +251,7 @@ GL.blade.rotation.z+=(act&&GL.tg&&GL.tg.t==="saw"?40:2)*dt;GL.belt.position.x=2.
 if(GL.mt>0)GL.mt-=dt;
 GL.dust&&GL.dust(dt,act&&GL.tg&&(GL.tg.t==="saw"?[-1,1.15,-4.6]:GL.tg.t==="sander"?[2.5,1.05,-4.65]:null));
 if(GL.held&&GL.held.k==="part"){GL.parts.forEach(p=>{if(p.st<3)p.gh.material.opacity=p===GL.held.p?.55:.2})}else GL.parts.forEach(p=>{if(p.st<3)p.gh.material.opacity=.2});
-const pr=$("gprompt");if(pr){pr.textContent=GL.menu?"Бастау үшін деңгей таңдаңыз":GL.mt>1.7?GL.msg:pl?pl.m:GL.mt>0?GL.msg:(document.pointerLockElement?"Тақтайға, құралға не станокқа қараңыз":"Тышқанмен қарау үшін экранды басыңыз")}
+const pr=$("gprompt");if(pr){pr.textContent=GL.menu?"Бастау үшін деңгей таңдаңыз":GL.mt>1.7?GL.msg:pl?pl.m:GL.mt>0?GL.msg:((document.pointerLockElement||GL.touch)?"Тақтайға, құралға не станокқа қараңыз":"Тышқанмен қарау үшін экранды басыңыз")}
 $("gpb").style.width=Math.round(GL.prog*100)+"%";
 if(GL.lv!=null)$("ginfo").innerHTML=`<b>${GL.lv+1}-деңгей: ${LV[GL.lv].n}</b><br>${fmt(GL.t)}${GL.held?"<br>Қолыңызда: "+(GL.held.k==="part"?GL.held.p.def.n:GL.held.o.n):""}`;else $("ginfo").textContent=""}
 function gLoop(ts){GL.raf=requestAnimationFrame(gLoop);const dt=Math.min(.05,(ts-(GL.last||ts))/1000);GL.last=ts;gStep(dt);GL.r.render(GL.sc,GL.cam)}
