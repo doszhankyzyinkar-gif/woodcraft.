@@ -224,3 +224,26 @@ table.pt{width:100%;border-collapse:collapse}.pt td{padding:4px}.pt input{paddin
 
 .toolpic{position:relative;overflow:hidden;border-radius:3px}.toolpic .livephoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;animation:kb 14s ease-in-out infinite alternate}.toolpic:has(.livephoto){aspect-ratio:4/3}.toolpic:has(.livephoto) .toolart{display:none}
 @media(prefers-reduced-motion:reduce){.livephoto{animation:none!important}}
+
+/* ===== телефон басқаруы ===== */
+.tui{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tui .tj{position:absolute;left:0;top:28%;bottom:0;width:46%;pointer-events:auto;touch-action:none}
+.tui .tj>span{position:absolute;left:18px;bottom:22px;color:rgba(247,244,238,.5);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.tui .tjb,.tui .tjk{position:absolute;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s;left:90px;top:75%}
+.tui .tjb{width:92px;height:92px;border:2px solid rgba(247,244,238,.55);background:rgba(32,32,30,.35)}
+.tui .tjk{width:42px;height:42px;background:rgba(183,138,90,.9)}
+.tui .tj.on .tjb,.tui .tj.on .tjk{opacity:1}
+.tui .tj:not(.on) .tjb{opacity:.55;left:84px;top:calc(100% - 84px)}
+.tui .tbtn{position:absolute;right:14px;bottom:62px;display:flex;gap:12px;align-items:flex-end;pointer-events:none}
+.tui .tbtn button{pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(247,244,238,.7);background:rgba(32,32,30,.62);color:#F7F4EE;font:700 1.2rem var(--serif,serif);width:58px;height:58px;display:grid;place-content:center;line-height:1;padding:0;-webkit-tap-highlight-color:transparent}
+.tui .tbtn button small{font:500 .55rem var(--sans,sans-serif);opacity:.8;margin-top:2px}
+.tui .tbtn .te{width:78px;height:78px;background:rgba(183,138,90,.85);border-color:#F7F4EE;font-size:1.5rem}
+.tui .tbtn .te.on{background:#d9a86a;transform:scale(.94)}
+.gbox.touch .hot{pointer-events:auto;gap:4px}
+.gbox.touch .sl{width:62px;height:36px;font-size:.62rem}
+.gbox.touch .hud{font-size:.74rem;padding:6px 9px;line-height:1.35}
+.gbox.touch .hud.tl{max-width:190px}
+.gbox.touch .hud.bc{min-width:0;width:min(420px,60%);bottom:8px}
+.gbox.touch .gbtns{bottom:6px}.gbox.touch .gbtns .btn{padding:6px 10px;font-size:12px}
+@media(max-height:460px){.gbox.touch .hud.tl ul{display:none}.gbox.touch .hud.tl{max-width:150px}}
+@media(pointer:coarse){.gbox{min-height:360px;height:min(78vh,700px)}}
